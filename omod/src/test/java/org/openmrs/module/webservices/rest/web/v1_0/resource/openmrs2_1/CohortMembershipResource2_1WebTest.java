@@ -11,6 +11,7 @@ package org.openmrs.module.webservices.rest.web.v1_0.resource.openmrs2_1;
 
 import static org.hamcrest.core.Is.is;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -25,6 +26,7 @@ import org.openmrs.api.CohortService;
 import org.openmrs.module.webservices.rest.SimpleObject;
 import org.openmrs.module.webservices.rest.test.SameDatetimeMatcher;
 import org.openmrs.module.webservices.rest.web.v1_0.RestTestConstants2_1;
+import org.openmrs.module.webservices.rest.web.response.ObjectNotFoundException;
 import org.openmrs.module.webservices.rest.web.v1_0.controller.MainResourceControllerTest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -70,6 +72,12 @@ public class CohortMembershipResource2_1WebTest extends MainResourceControllerTe
 		assertThat((String) result.get("patientUuid"), is(uuidForPatient8));
 		assertThat((String) result.get("startDate"), new SameDatetimeMatcher("2017-02-01"));
 		assertNull(result.get("endDate"));
+	}
+	
+	@Test
+	public void shouldNotFindTheMembershipsOfAMissingCohort() {
+		MockHttpServletRequest request = newGetRequest("cohort/missing-cohort-uuid/membership");
+		assertThrows(ObjectNotFoundException.class, () -> handle(request));
 	}
 	
 	@Test
