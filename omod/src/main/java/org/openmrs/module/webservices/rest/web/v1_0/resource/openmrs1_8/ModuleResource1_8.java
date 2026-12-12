@@ -20,6 +20,7 @@ import org.openmrs.module.ModuleException;
 import org.openmrs.module.webservices.helper.ModuleFactoryWrapper;
 import org.openmrs.module.webservices.rest.web.RequestContext;
 import org.openmrs.module.webservices.rest.web.RestConstants;
+import org.openmrs.module.webservices.rest.web.RestUtil;
 import org.openmrs.module.webservices.rest.web.annotation.PropertyGetter;
 import org.openmrs.module.webservices.rest.web.annotation.Resource;
 import org.openmrs.module.webservices.rest.web.representation.DefaultRepresentation;
@@ -80,7 +81,7 @@ public class ModuleResource1_8 extends BaseDelegatingReadableResource<Module> im
 			description.addProperty("awareOfModules");
 			description.addProperty("requiredModules");
 			description.addLink("ref", ".?v=" + RestConstants.REPRESENTATION_REF);
-			description.addLink("action", RestConstants.URI_PREFIX + moduleActionLink);
+			description.addLink("action", RestUtil.getUriPrefix() + moduleActionLink);
 			description.addSelfLink();
 			return description;
 		} else if (rep instanceof DefaultRepresentation) {
@@ -94,7 +95,7 @@ public class ModuleResource1_8 extends BaseDelegatingReadableResource<Module> im
 			description.addProperty("startupErrorMessage");
 			description.addLink("full", ".?v=" + RestConstants.REPRESENTATION_FULL);
 			description.addLink("ref", ".?v=" + RestConstants.REPRESENTATION_REF);
-			description.addLink("action", RestConstants.URI_PREFIX + moduleActionLink);
+			description.addLink("action", RestUtil.getUriPrefix() + moduleActionLink);
 			description.addSelfLink();
 			return description;
 		} else if (rep instanceof RefRepresentation) {

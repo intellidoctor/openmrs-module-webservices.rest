@@ -11,17 +11,17 @@ package org.openmrs.module.webservices.rest.web.v1_0.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.apache.commons.lang3.StringUtils;
-import org.openmrs.module.webservices.rest.web.RestConstants;
 import org.openmrs.module.webservices.rest.web.RestUtil;
 import org.springframework.stereotype.Component;
 
 @Component
 public class BaseUriSetup {
 	
-	public synchronized void setup(HttpServletRequest request) {
-        if (!RestConstants.URI_PREFIX.startsWith("http://") && !RestConstants.URI_PREFIX.startsWith("https://")) {
-            RestConstants.URI_PREFIX = RestUtil.determineSchemeHostAndPortFromRequest(request) + request.getContextPath() + RestConstants.URI_PREFIX;
-        }
+	/**
+	 * Used to prepend the first request's scheme, host and context path to the shared uri prefix, so
+	 * every later response carried that host. {@link RestUtil#getUriPrefix()} now adds them per
+	 * request, so there is nothing to set up.
+	 */
+	public void setup(HttpServletRequest request) {
 	}
 }

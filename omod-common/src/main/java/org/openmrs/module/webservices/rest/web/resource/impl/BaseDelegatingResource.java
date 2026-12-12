@@ -40,6 +40,7 @@ import org.openmrs.module.webservices.rest.util.ReflectionUtil;
 import org.openmrs.module.webservices.rest.web.ConversionUtil;
 import org.openmrs.module.webservices.rest.web.RequestContext;
 import org.openmrs.module.webservices.rest.web.RestConstants;
+import org.openmrs.module.webservices.rest.web.RestUtil;
 import org.openmrs.module.webservices.rest.web.annotation.PropertyGetter;
 import org.openmrs.module.webservices.rest.web.annotation.RepHandler;
 import org.openmrs.module.webservices.rest.web.annotation.SubClassHandler;
@@ -835,7 +836,7 @@ public abstract class BaseDelegatingResource<T> extends BaseDelegatingConverter<
 		org.openmrs.module.webservices.rest.web.annotation.Resource res = getClass().getAnnotation(
 		    org.openmrs.module.webservices.rest.web.annotation.Resource.class);
 		if (res != null) {
-			return RestConstants.URI_PREFIX + res.name() + "/" + getUniqueId((T) delegate);
+			return RestUtil.getUriPrefix() + res.name() + "/" + getUniqueId((T) delegate);
 		}
 		throw new RuntimeException(getClass() + " needs a @Resource or @SubResource annotation");
 	}

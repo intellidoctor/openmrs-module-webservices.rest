@@ -33,6 +33,9 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.ServletRequestUtils;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -602,6 +605,26 @@ public class RestUtil implements GlobalPropertyListener {
 		}
 		catch (Exception ex) {}
 		return updated;
+	}
+	
+	/**
+	 * Gets the prefix of the links in a response. Unless the uri prefix global property names a full
+	 * URL, the links start with the scheme, host and context path of the request being answered, so
+	 * a response never carries the host of another request (such as another tenant's).
+	 * 
+	 * @return the uri prefix for the current request
+	 */
+	public static String getUriPrefix() {
+		String prefix = RestConstants.URI_PREFIX;
+		if (prefix == null || prefix.startsWith("http://") || prefix.startsWith("https://")) {
+			return prefix;
+		}
+		RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
+		if (!(attributes instanceof ServletRequestAttributes)) {
+			return prefix;
+		}
+		HttpServletRequest request = ((ServletRequestAttributes) attributes).getRequest();
+		return determineSchemeHostAndPortFromRequest(request) + request.getContextPath() + prefix;
 	}
 	
 	/**
