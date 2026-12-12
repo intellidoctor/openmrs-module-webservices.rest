@@ -154,6 +154,10 @@ public class CohortMembershipResource2_1 extends DelegatingSubResource<CohortMem
 	
 	@Override
 	public CohortMembership save(CohortMembership delegate) {
+		// Saving the cohort saves only the memberships in its set, and setParent does not add a new one
+		if (delegate.getCohortMemberId() == null) {
+			delegate.getCohort().addMembership(delegate);
+		}
 		Context.getCohortService().saveCohort(delegate.getCohort());
 		return delegate;
 	}

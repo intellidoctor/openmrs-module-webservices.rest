@@ -10,6 +10,7 @@
 package org.openmrs.module.webservices.rest.web.v1_0.resource.openmrs2_1;
 
 import static org.hamcrest.core.Is.is;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.openmrs.Cohort;
 import org.openmrs.CohortMembership;
 import org.openmrs.api.CohortService;
+import org.openmrs.api.context.Context;
 import org.openmrs.module.webservices.rest.SimpleObject;
 import org.openmrs.module.webservices.rest.test.SameDatetimeMatcher;
 import org.openmrs.module.webservices.rest.web.v1_0.RestTestConstants2_1;
@@ -71,7 +73,21 @@ public class CohortMembershipResource2_1WebTest extends MainResourceControllerTe
 		assertThat((String) result.get("startDate"), new SameDatetimeMatcher("2017-02-01"));
 		assertNull(result.get("endDate"));
 	}
-	
+
+	@Test
+	public void shouldSaveTheNewMembership() throws Exception {
+		String uuidForPatient8 = "8adf539e-4b5a-47aa-80c0-ba1025c957fa";
+		SimpleObject post = new SimpleObject().add("patientUuid", uuidForPatient8).add("startDate", "2017-02-01");
+		SimpleObject result = deserialize(handle(newPostRequest(getURI(), post)));
+		Context.flushSession();
+		Context.clearSession();
+
+		CohortMembership saved = cohortService.getCohortMembershipByUuid((String) result.get("uuid"));
+		assertNotNull(saved);
+		assertThat(saved.getPatientId(), is(8));
+		assertThat(saved.getCohort().getUuid(), is(RestTestConstants2_1.COHORT_UUID));
+	}
+
 	@Test
 	public void shouldUpdate() throws Exception {
 		SimpleObject post = new SimpleObject().add("endDate", "2017-02-01");
