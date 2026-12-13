@@ -110,7 +110,8 @@ public class FormResourceController1_9Test extends MainResourceControllerTest {
 			linksMap.put((String) PropertyUtils.getProperty(link, "rel"), (String) PropertyUtils.getProperty(link, "uri"));
 		}
 		
-		String uriPrefix = RestConstants.URI_PREFIX;
+		// links carry the scheme and host of the request they answer
+		String uriPrefix = "http://localhost" + RestConstants.URI_PREFIX;
 		
 		String expectedLink = uriPrefix + "v1/" + getURI() + "/" + getUuid() + "/value";
 		

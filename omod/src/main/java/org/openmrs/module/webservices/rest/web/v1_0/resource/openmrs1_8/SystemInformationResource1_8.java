@@ -14,6 +14,7 @@ import org.openmrs.api.context.Context;
 import org.openmrs.module.webservices.rest.SimpleObject;
 import org.openmrs.module.webservices.rest.web.RequestContext;
 import org.openmrs.module.webservices.rest.web.RestConstants;
+import org.openmrs.module.webservices.rest.web.RestUtil;
 import org.openmrs.module.webservices.rest.web.annotation.Resource;
 import org.openmrs.module.webservices.rest.web.resource.api.Listable;
 import org.openmrs.module.webservices.rest.web.response.ResponseException;
@@ -32,6 +33,6 @@ public class SystemInformationResource1_8 implements Listable {
 	
 	@Override
 	public String getUri(Object instance) {
-		return RestConstants.URI_PREFIX + "/systeminformation";
+		return RestUtil.getUriPrefix() + "/systeminformation";
 	}
 }

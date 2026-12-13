@@ -73,7 +73,7 @@ public class BaseRestController {
 			errorCode = HttpServletResponse.SC_UNAUTHORIZED;
 			errorDetail = "User is not logged in";
 			if (shouldAddWWWAuthHeader(request)) {
-				response.addHeader("WWW-Authenticate", "Basic realm=\"OpenMRS at " + RestConstants.URI_PREFIX + "\"");
+				response.addHeader("WWW-Authenticate", "Basic realm=\"OpenMRS at " + RestUtil.getUriPrefix() + "\"");
 			}
 		}
 		response.setStatus(errorCode);

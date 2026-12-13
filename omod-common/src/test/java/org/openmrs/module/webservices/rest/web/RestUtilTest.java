@@ -25,6 +25,8 @@ import org.openmrs.api.context.Context;
 import org.openmrs.module.webservices.rest.SimpleObject;
 import org.openmrs.web.test.jupiter.BaseModuleWebContextSensitiveTest;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
  * Tests for the {@link RestUtil} class.
@@ -220,5 +222,34 @@ public class RestUtilTest extends BaseModuleWebContextSensitiveTest {
 
 		LinkedHashMap errorResponseMap = (LinkedHashMap) returnObject.get("error");
 		Assertions.assertEquals("", errorResponseMap.get("detail"));
+	}
+	
+	/**
+	 * @see RestUtil#getUriPrefix()
+	 */
+	@Test
+	public void getUriPrefix_shouldUseTheHostOfTheRequestBeingAnswered() {
+		String prefix = RestConstants.URI_PREFIX;
+		RestConstants.URI_PREFIX = "/ws/rest/";
+		try {
+			Assertions.assertEquals("http://a.example.org/openmrs/ws/rest/", uriPrefixFor("a.example.org"));
+			Assertions.assertEquals("http://b.example.org/openmrs/ws/rest/", uriPrefixFor("b.example.org"));
+			
+			RestConstants.URI_PREFIX = "https://emr.example.org/openmrs/ws/rest/";
+			Assertions.assertEquals("https://emr.example.org/openmrs/ws/rest/", uriPrefixFor("a.example.org"));
+		}
+		finally {
+			RestConstants.URI_PREFIX = prefix;
+			RequestContextHolder.resetRequestAttributes();
+		}
+	}
+	
+	private String uriPrefixFor(String host) {
+		MockHttpServletRequest request = new MockHttpServletRequest();
+		request.setServerName(host);
+		request.setServerPort(80);
+		request.setContextPath("/openmrs");
+		RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(request));
+		return RestUtil.getUriPrefix();
 	}
 }

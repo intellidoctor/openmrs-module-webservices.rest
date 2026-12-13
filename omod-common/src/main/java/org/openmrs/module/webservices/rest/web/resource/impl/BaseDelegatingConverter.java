@@ -22,7 +22,7 @@ import org.openmrs.module.webservices.rest.SimpleObject;
 import org.openmrs.module.webservices.rest.util.ReflectionUtil;
 import org.openmrs.module.webservices.rest.web.ConversionUtil;
 import org.openmrs.module.webservices.rest.web.Hyperlink;
-import org.openmrs.module.webservices.rest.web.RestConstants;
+import org.openmrs.module.webservices.rest.web.RestUtil;
 import org.openmrs.module.webservices.rest.web.annotation.SubResource;
 import org.openmrs.module.webservices.rest.web.representation.CustomRepresentation;
 import org.openmrs.module.webservices.rest.web.representation.Representation;
@@ -159,7 +159,7 @@ public abstract class BaseDelegatingConverter<T> implements Converter<T>, Delega
 			if (link.getUri().startsWith(".")) {
 				link = new Hyperlink(link.getRel(), getUri(delegate) + link.getUri().substring(1));
 			} else if (link.getUri().startsWith("/")) {
-				link = new Hyperlink(link.getRel(), RestConstants.URI_PREFIX + link.getUri().substring(1));
+				link = new Hyperlink(link.getRel(), RestUtil.getUriPrefix() + link.getUri().substring(1));
 			}
 			
 			org.openmrs.module.webservices.rest.web.annotation.Resource res = getClass().getAnnotation(
