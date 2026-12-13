@@ -172,6 +172,8 @@ public abstract class DelegatingSubResource<T, P, PR extends DelegatingCrudResou
 	@Override
 	public SimpleObject getAll(String parentUniqueId, RequestContext context) throws ResponseException {
 		P parent = getParentResource().getByUniqueId(parentUniqueId);
+		if (parent == null)
+			throw new ObjectNotFoundException();
 		PageableResult result = doGetAll(parent, context);
 		return result.toSimpleObject(this);
 	}

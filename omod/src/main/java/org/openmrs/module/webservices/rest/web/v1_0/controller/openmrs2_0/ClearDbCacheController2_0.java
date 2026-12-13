@@ -96,7 +96,8 @@ public class ClearDbCacheController2_0 extends BaseRestController {
 					return;
 				}
 				
-				sf.getCache().evict(supportedClass, object.getId());
+				// Cache keys carry the tenant, and evicting by id looks for a key with none, so evict the whole type
+				sf.getCache().evict(supportedClass);
 			}
 			
 			sf.getCache().evictCollectionData();
